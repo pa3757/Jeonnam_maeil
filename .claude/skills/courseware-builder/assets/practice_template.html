@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>실습 페이지 · 기자를 위한 AI 취재·검증</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#191919;--side:#202020;--panel:#252525;--line:#2f2f2f;--text:#e6e6e4;--muted:#9b9b98;--accent:#ff4e33;--link:#6fb3ff;--code:#2b2b2b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Pretendard,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.65}
+a{color:var(--link)}
+.layout{display:flex;min-height:100vh}
+aside{width:280px;flex:none;background:var(--side);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow-y:auto;padding:14px 10px 40px}
+.brand{display:flex;align-items:center;gap:8px;padding:6px 8px 14px;font-weight:700;font-size:15px}
+.brand a{color:var(--text);text-decoration:none}
+.back{display:block;margin:0 8px 14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;color:var(--muted);text-decoration:none;font-size:14px}
+.back:hover{color:var(--text);border-color:#555}
+.grp{margin:14px 8px 4px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.nav a{display:flex;gap:8px;padding:5px 8px;border-radius:6px;color:var(--text);text-decoration:none;font-size:14px;line-height:1.4}
+.nav a:hover{background:#2c2c2c}
+.nav a.on{background:#373737;font-weight:600}
+.nav .ic{flex:none;width:20px;text-align:center}
+main{flex:1;min-width:0}
+.top{display:none;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;align-items:center;gap:10px}
+.top button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;font-size:14px}
+.top .tt{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+article{max-width:900px;margin:0 auto;padding:56px 56px 80px}
+.pic{font-size:64px;line-height:1;margin-bottom:12px}
+h1.pt{font-size:36px;line-height:1.25;margin:0 0 10px;font-weight:700}
+.sum{color:var(--muted);margin:0 0 26px;font-size:15px}
+article h2{font-size:26px;margin:36px 0 8px;line-height:1.3}
+article h3{font-size:21px;margin:28px 0 6px;line-height:1.35}
+article h4{font-size:18px;margin:22px 0 4px}
+article p{margin:6px 0}
+article hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+article ul,article ol{margin:6px 0;padding-left:26px}
+article li{margin:3px 0}
+ul.tasks{list-style:none;padding-left:4px}
+ul.tasks label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+ul.tasks input{margin-top:6px;width:16px;height:16px;accent-color:#2383e2;flex:none}
+ul.tasks input:checked+span{color:var(--muted);text-decoration:line-through}
+blockquote{margin:8px 0;padding:2px 0 2px 16px;border-left:3px solid var(--text)}
+code{background:var(--code);color:#ff7b72;padding:2px 5px;border-radius:4px;font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-size:.86em}
+.code{position:relative;margin:10px 0;background:var(--code);border-radius:8px}
+.code pre{margin:0;padding:38px 18px 18px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.code pre code{background:none;color:var(--text);padding:0;font-size:14px;line-height:1.6}
+.copy{position:absolute;top:8px;right:8px;background:#3a3a3a;color:var(--text);border:1px solid #4a4a4a;border-radius:6px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
+.copy:hover{background:#474747}
+.copy.ok{background:#2f6b3f;border-color:#3d8a52}
+.callout{display:flex;gap:10px;padding:16px 18px;border-radius:8px;margin:10px 0;background:#2a2a2a}
+.callout .ci{font-size:20px;line-height:1.5;flex:none}
+.callout .cb{flex:1;min-width:0}
+.callout .cb>*:first-child{margin-top:0}
+.callout .cb>*:last-child{margin-bottom:0}
+.c-gray_bg{background:#2f2f2f}.c-brown_bg{background:#4a3228}.c-orange_bg{background:#5c3b23}.c-yellow_bg{background:#56452a}
+.c-green_bg{background:#243d30}.c-blue_bg{background:#143a4e}.c-purple_bg{background:#3c2d49}.c-pink_bg{background:#4e2c3c}.c-red_bg{background:#522e2a}
+span.c-gray{color:#9b9b9b}span.c-brown{color:#ba856f}span.c-orange{color:#c77d48}span.c-yellow{color:#ca9849}span.c-green{color:#529e72}
+span.c-blue{color:#5e87c9}span.c-purple{color:#9d68d3}span.c-pink{color:#d15796}span.c-red{color:#df5452}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid #3a3a3a;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#262626;font-weight:600}
+details.toggle{margin:6px 0}
+details.toggle summary{cursor:pointer}
+details.toggle>div{padding-left:22px}
+a.mention{text-decoration:none;color:var(--text);border-bottom:1px solid #666}
+a.mention:hover{border-color:var(--text)}
+span.mention{color:var(--muted)}
+.file{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:8px;font-size:14px}.file small{color:var(--muted)}
+.img{max-width:100%;border-radius:6px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:56px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{flex:1;max-width:48%;border:1px solid var(--line);border-radius:10px;padding:12px 16px;text-decoration:none;color:var(--text);font-size:14px}
+.pager a:hover{border-color:#555}
+.pager small{display:block;color:var(--muted);font-size:12px}
+.pager .nx{text-align:right;margin-left:auto}
+.scrim{display:none}
+@media (max-width:860px){
+  aside{position:fixed;left:0;top:0;z-index:20;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.5)}
+  body.navopen aside{transform:none}
+  body.navopen .scrim{display:block;position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.5)}
+  .top{display:flex}
+  article{padding:24px 16px 60px}
+  h1.pt{font-size:28px}
+  table{min-width:560px}
+  .pic{font-size:48px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside id="side">
+    <div class="brand">📚 <a href="#00">실습 페이지</a></div>
+    <a class="back" href="./#43">← 슬라이드로 돌아가기</a>
+    <nav class="nav" id="nav"></nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main>
+    <div class="top"><button id="menuBtn" type="button">☰ 목차</button><span class="tt" id="topTitle"></span></div>
+    <article id="page"></article>
+  </main>
+</div>
+<script>
+const PAGES=/*__DATA__*/[];
+const byKey={};PAGES.forEach((p,i)=>{p.i=i;byKey[p.key]=p});
+const nav=document.getElementById('nav'),page=document.getElementById('page');
+let g='';
+PAGES.forEach(p=>{
+  if(p.group!==g){g=p.group;const d=document.createElement('div');d.className='grp';d.textContent=g;nav.appendChild(d)}
+  const a=document.createElement('a');a.href='#'+p.key;a.dataset.key=p.key;
+  a.innerHTML='<span class="ic"></span><span class="tx"></span>';
+  a.querySelector('.ic').textContent=p.icon;a.querySelector('.tx').textContent=p.title;
+  nav.appendChild(a);
+});
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function show(key){
+  const p=byKey[key]||PAGES[0];
+  const prev=PAGES[p.i-1],next=PAGES[p.i+1];
+  page.innerHTML='<div class="pic">'+esc(p.icon)+'</div><h1 class="pt">'+esc(p.title)+'</h1>'+
+    (p.summary?'<p class="sum">'+p.summary+'</p>':'')+p.html+
+    '<div class="pager">'+(prev?'<a href="#'+prev.key+'"><small>← 이전</small>'+esc(prev.icon+' '+prev.title)+'</a>':'')+
+    (next?'<a class="nx" href="#'+next.key+'"><small>다음 →</small>'+esc(next.icon+' '+next.title)+'</a>':'')+'</div>';
+  document.title=p.title+' · 실습 페이지';
+  document.getElementById('topTitle').textContent=p.icon+' '+p.title;
+  nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.key===p.key));
+  const on=nav.querySelector('a.on');if(on)on.scrollIntoView({block:'nearest'});
+  window.scrollTo(0,0);document.body.classList.remove('navopen');
+}
+function route(){show(decodeURIComponent(location.hash.slice(1))||PAGES[0].key)}
+window.addEventListener('hashchange',route);route();
+page.addEventListener('click',e=>{
+  const b=e.target.closest('.copy');if(!b)return;
+  const t=b.parentNode.querySelector('code').innerText;
+  const done=()=>{b.textContent='복사됨 ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='복사';b.classList.remove('ok')},1500)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done))}else fallback(t,done);
+});
+function fallback(t,done){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}
+document.getElementById('menuBtn').onclick=()=>document.body.classList.add('navopen');
+document.getElementById('scrim').onclick=()=>document.body.classList.remove('navopen');
+</script>
+</body>
+</html>

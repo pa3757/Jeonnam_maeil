@@ -74,6 +74,13 @@ footer{display:flex;align-items:center;gap:12px;padding:8px 16px 12px}
     .hint{display:none}
   .nav span{opacity:.8;width:36px;height:36px}
 }
+a.btn{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.practice{border-color:var(--accent);background:#4a2e2a;color:#fff}
+.cta{position:absolute;right:4%;bottom:7%;display:none;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:clamp(13px,1.6vw,20px);padding:.7em 1.2em;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.35);z-index:3}
+.cta.show{display:block}
+.cta:hover{filter:brightness(1.1)}
+.practice-card{grid-column:1/-1;display:block;margin:4px 0 24px;padding:16px 18px;border:1px solid var(--accent);border-radius:12px;background:#4a2e2a;color:#fff;text-decoration:none;font-weight:600}
+.practice-card small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
 </style>
 </head>
 <body>
@@ -82,6 +89,7 @@ footer{display:flex;align-items:center;gap:12px;padding:8px 16px 12px}
     <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="title"><b>기자를 위한 AI 취재·검증</b><span id="slideTitle">전남매일 AI 특강</span></div>
     <div class="tools">
+      <a class="btn practice" href="practice.html" title="실습 페이지 (노션과 같은 내용)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg><span class="lbl">실습 페이지</span></a>
       <button class="btn" id="gridBtn" title="목차 (G)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="lbl">목차</span></button>
       <button class="btn" id="fsBtn" title="전체 화면 (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl">전체 화면</span></button>
     </div>
@@ -92,6 +100,7 @@ footer{display:flex;align-items:center;gap:12px;padding:8px 16px 12px}
       <div class="frame">
         <img id="slideImg" alt="" src="slides/slide-01.jpg" width="1920" height="1080">
         <button class="nav prev" id="prev" aria-label="이전 슬라이드"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></span></button>
+        <a class="cta" id="toPractice" href="practice.html">실습 페이지로 →</a>
         <button class="nav next" id="next" aria-label="다음 슬라이드"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></span></button>
       </div>
     </div>
@@ -131,6 +140,7 @@ function go(n, push = true){
   $("barFill").style.width = `${(n / N) * 100}%`;
   $("prev").disabled = n === 1;
   $("next").disabled = n === N;
+  $("toPractice").classList.toggle("show", n === N);
   document.querySelectorAll(".thumb").forEach(t => t.classList.toggle("cur", +t.dataset.n === n));
   if (push) history.replaceState(null, "", `#${n}`);
   [n+1, n-1].forEach(k => { if (k >= 1 && k <= N) { const p = new Image(); p.src = src(k); } });
@@ -144,6 +154,7 @@ function buildGrid(){
     if (SECTIONS[n]) html += `<div class="sect">${esc(SECTIONS[n])}</div>`;
     html += `<button class="thumb" data-n="${n}"><img loading="lazy" src="slides/thumb-${pad(n)}.jpg" alt=""><span><em>${n}</em>${esc(t)}</span></button>`;
   });
+  html += `<div class="sect">실습 페이지</div><a class="practice-card" href="practice.html">📚 실습 페이지 열기 →<small>노션 실습 페이지와 같은 내용 · 프롬프트 복사 버튼 포함</small></a>`;
   body.innerHTML = html;
   body.addEventListener("click", e => {
     const b = e.target.closest(".thumb"); if (!b) return;
